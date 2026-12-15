@@ -23,6 +23,90 @@ def display_menu():
         print(f"{number}. {drink} - ${price:.2f}")
 
 
+# Place a customer order
+def place_order():
+    if not menu:
+        print("\nNo drinks are currently available.")
+        return
+
+    while True:
+        display_menu()
+        print("0. Cancel order")
+
+        choice = input("Select a drink: ")
+
+        if choice == "0":
+            return
+
+        if not choice.isdigit():
+            print("Invalid selection. Please try again.")
+            continue
+
+        choice = int(choice)
+        drinks = list(menu.keys())
+
+        if choice < 1 or choice > len(drinks):
+            print("Invalid selection. Please try again.")
+            continue
+
+        drink = drinks[choice - 1]
+        price = menu[drink]
+
+        print(f"\nSelected drink: {drink}")
+        print(f"Total: ${price:.2f}")
+
+        while True:
+            confirm = input("Confirm order (y/n): ").lower()
+
+            if confirm == "y":
+                order_number = len(orders) + 1
+
+                order = {
+                    "number": order_number,
+                    "drink": drink,
+                    "price": price,
+                    "status": "Pending"
+                }
+
+                orders.append(order)
+
+                print("\nOrder placed successfully!")
+                print(f"Order number: {order_number}")
+                print(f"Drink: {drink}")
+                print("Status: Pending")
+                return
+
+            elif confirm == "n":
+                print("Order cancelled.")
+                return
+
+            else:
+                print("Please enter y or n.")
+
+
+# Customer menu
+def customer_menu():
+    while True:
+        print("\n===== CUSTOMER MENU =====")
+        print("1. View drinks")
+        print("2. Place an order")
+        print("3. Return to main menu")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            display_menu()
+
+        elif choice == "2":
+            place_order()
+
+        elif choice == "3":
+            break
+
+        else:
+            print("Invalid selection. Please try again.")
+
+
 # Main program
 def main():
     while True:
@@ -37,7 +121,7 @@ def main():
         choice = input("Select your role: ")
 
         if choice == "1":
-            display_menu()
+            customer_menu()
 
         elif choice == "2":
             print("\nBarista features coming soon.")
@@ -50,6 +134,12 @@ def main():
             break
 
         else:
+            print("\nInvalid selection. Please try again.")
+
+
+if __name__ == "__main__":
+    main()
+
             print("\nInvalid selection. Please try again.")
 
 
