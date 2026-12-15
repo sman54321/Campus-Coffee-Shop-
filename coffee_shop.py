@@ -107,6 +107,73 @@ def customer_menu():
             print("Invalid selection. Please try again.")
 
 
+# Display pending orders
+def view_pending_orders():
+    print("\n===== PENDING ORDERS =====")
+
+    found = False
+
+    for order in orders:
+        if order["status"] == "Pending":
+            print(f"Order #{order['number']} - {order['drink']}")
+            found = True
+
+    if not found:
+        print("There are no pending orders.")
+
+    return found
+
+
+# Mark an order as Done
+def complete_order():
+    if not view_pending_orders():
+        return
+
+    choice = input("\nEnter the order number to complete: ")
+
+    if not choice.isdigit():
+        print("Invalid order number.")
+        return
+
+    order_number = int(choice)
+
+    for order in orders:
+        if order["number"] == order_number:
+            if order["status"] == "Pending":
+                order["status"] = "Done"
+                print(f"Order #{order_number} marked as Done.")
+                return
+            else:
+                print("This order has already been completed.")
+                return
+
+    print("Order number not found.")
+
+
+# Barista menu
+def barista_menu():
+    while True:
+        print("\n===== BARISTA MENU =====")
+        print("1. View pending orders")
+        print("2. Complete an order")
+        print("3. Return to main menu")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            view_pending_orders()
+
+        elif choice == "2":
+            complete_order()
+
+        elif choice == "3":
+            break
+
+        else:
+            print("Invalid selection. Please try again.")
+
+
+
 # Main program
 def main():
     while True:
@@ -124,7 +191,7 @@ def main():
             customer_menu()
 
         elif choice == "2":
-            print("\nBarista features coming soon.")
+            barista_menu()
 
         elif choice == "3":
             print("\nManager features coming soon.")
