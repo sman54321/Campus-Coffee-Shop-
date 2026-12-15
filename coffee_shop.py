@@ -174,6 +174,126 @@ def barista_menu():
 
 
 
+# Get a valid drink price
+def get_price():
+    while True:
+        try:
+            price = float(input("Enter drink price: $"))
+
+            if 0 < price < float("inf"):
+                return round(price, 2)
+
+            print("Price must be a positive, finite number.")
+
+        except ValueError:
+            print("Invalid price. Please enter a number.")
+
+
+# Add a new drink
+def add_drink():
+    name = input("Enter the new drink name: ").strip()
+
+    if not name:
+        print("Drink name cannot be empty.")
+        return
+
+    for drink in menu:
+        if drink.lower() == name.lower():
+            print("This drink already exists.")
+            return
+
+    price = get_price()
+    menu[name] = price
+
+    print(f"{name} added successfully!")
+
+
+# Remove an existing drink
+def remove_drink():
+    if not menu:
+        print("The menu is empty.")
+        return
+
+    display_menu()
+    choice = input("Select a drink to remove: ")
+
+    if not choice.isdigit():
+        print("Invalid selection.")
+        return
+
+    choice = int(choice)
+    drinks = list(menu.keys())
+
+    if choice < 1 or choice > len(drinks):
+        print("Invalid selection.")
+        return
+
+    drink = drinks[choice - 1]
+    del menu[drink]
+
+    print(f"{drink} removed successfully!")
+
+
+# Update a drink price
+def update_price():
+    if not menu:
+        print("The menu is empty.")
+        return
+
+    display_menu()
+    choice = input("Select a drink to update: ")
+
+    if not choice.isdigit():
+        print("Invalid selection.")
+        return
+
+    choice = int(choice)
+    drinks = list(menu.keys())
+
+    if choice < 1 or choice > len(drinks):
+        print("Invalid selection.")
+        return
+
+    drink = drinks[choice - 1]
+    new_price = get_price()
+
+    menu[drink] = new_price
+
+    print(f"{drink} price updated to ${new_price:.2f}.")
+
+
+# Manager menu
+def manager_menu():
+    while True:
+        print("\n===== MANAGER MENU =====")
+        print("1. View drinks")
+        print("2. Add a drink")
+        print("3. Remove a drink")
+        print("4. Update a drink price")
+        print("5. Return to main menu")
+
+        choice = input("Select an option: ")
+
+        if choice == "1":
+            display_menu()
+
+        elif choice == "2":
+            add_drink()
+
+        elif choice == "3":
+            remove_drink()
+
+        elif choice == "4":
+            update_price()
+
+        elif choice == "5":
+            break
+
+        else:
+            print("Invalid selection. Please try again.")
+
+
+
 # Main program
 def main():
     while True:
@@ -194,7 +314,7 @@ def main():
             barista_menu()
 
         elif choice == "3":
-            print("\nManager features coming soon.")
+            manager_menu()
 
         elif choice == "4":
             print("\nThank you for using the Coffee Shop System!")
